@@ -1,0 +1,28 @@
+Version: FortiGate-60F v7.2.8,build1639,240313 (GA.M)
+Firmware Signature: certified
+Virus-DB: 92.03401(2026-12-08 03:24)
+Extended DB: 92.03401(2026-12-08 03:23)
+AV AI/ML Model: 2.17086(2026-12-08 02:51)
+IPS-DB: 28.00895(2026-12-07 01:30)
+IPS-ETDB: 0.00000(2001-01-01 00:00)
+APP-DB: 28.00895(2026-12-07 01:30)
+INDUSTRIAL-DB: 28.00895(2026-12-07 01:30)
+IPS Malicious URL Database: 5.00118(2026-12-08 01:17)
+IoT-Detect: 0.00000(2022-08-17 17:31)
+Serial-Number: FGT60FTK2209ZZZZ
+BIOS version: 05000028
+System Part-Number: P24264-04
+Log hard disk: Not available
+Hostname: FW-01
+Private Encryption: Disable
+Operation Mode: NAT
+Current virtual domain: root
+Max number of virtual domains: 10
+Virtual domains status: 1 in NAT mode, 0 in TP mode
+Virtual domain configuration: disable
+FIPS-CC mode: disable
+Current HA mode: standalone
+Branch point: 1639
+Release Version Information: GA
+System time: Mon Dec  8 10:46:02 2026
+Last reboot reason: warm reboot

@@ -1,0 +1,8 @@
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 a0f8.4910.ab00         4    2   20  15  Gi0/1       
+VLAN0010         24586 a0f8.4910.ab00         4    2   20  15  Gi0/1       
+VLAN0020         24596 a0f8.4910.ab00         4    2   20  15  Gi0/1       
+VLAN0099         24675 a0f8.4910.ab00         4    2   20  15  Gi0/1       

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netcheck"
+version = "0.1.0"
+description = "Pre/post network change validation over SSH or console cable: snapshot, diff, explain, report."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "netcheck contributors" }]
+keywords = ["network", "netmiko", "change-validation", "cisco", "console", "textfsm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "netmiko>=4.3",
+    "pyserial>=3.5",
+    "ntc-templates>=4.0",
+    "textfsm>=1.1",
+    "typer>=0.12",
+    "rich>=13.0",
+    "PyYAML>=6.0",
+    "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+netcheck = "netcheck.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+netcheck = ["data/*.yaml", "data/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

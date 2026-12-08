@@ -1,0 +1,6 @@
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Eth1/5, Eth1/6, Eth1/10
+10   SERVERS                          active    Eth1/2, Eth1/3
+20   STORAGE                          active    Eth1/4

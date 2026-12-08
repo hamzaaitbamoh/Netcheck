@@ -1,0 +1,4 @@
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.0.2        1   FULL/DR         00:00:35    10.0.12.2       GigabitEthernet0/1
+10.255.0.3        1   FULL/DR         00:00:31    10.0.13.2       GigabitEthernet0/2

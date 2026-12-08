@@ -1,0 +1,12 @@
+
+--------------------------------------------------------------------------------
+Port          Name               Status    Vlan      Duplex  Speed   Type
+--------------------------------------------------------------------------------
+mgmt0         --                 connected routed    full    1000    --         
+Eth1/1        UPLINK-SPINE-01    connected trunk     full    1000    10g
+Eth1/2        ESX-01-vmnic0      connected 10        full    1000    10g
+Eth1/3        ESX-02-vmnic0      connected 10        full    1000    10g
+Eth1/4        NAS-01             connected 20        full    1000    10g
+Eth1/5        --                 notconnec 1         auto    auto    10g
+Eth1/6        --                 disabled  1         auto    auto    10g
+Eth1/10       BACKUP-SRV-01      connected 40        full    1000    10g

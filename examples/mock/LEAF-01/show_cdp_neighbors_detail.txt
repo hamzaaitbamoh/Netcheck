@@ -1,0 +1,22 @@
+----------------------------------------
+Device ID:SPINE-01(9N3KD63KXX1)
+System Name: SPINE-01
+
+Interface address(es):
+    IPv4 Address: 192.0.2.30
+Platform: N9K-C9300v, Capabilities: Router Switch IGMP Filtering Supports-STP-Dispute
+Interface: Ethernet1/1, Port ID (outgoing port): Ethernet1/11
+Holdtime: 137 sec
+
+Version:
+Cisco Nexus Operating System (NX-OS) Software, Version 9.3(12)
+
+Advertisement Version: 2
+
+Native VLAN: 1
+Duplex: full
+
+MTU: 1500
+Physical Location: snmplocation
+Mgmt address(es):
+    IPv4 Address: 192.0.2.30

@@ -1,0 +1,22 @@
+Capability codes:
+  (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
+  (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
+Device ID            Local Intf      Hold-time  Capability  Port ID  
+
+Chassis id: 5254.0011.aaaa
+Port id: Ethernet1/11
+Local Port id: Eth1/1
+Port Description: LEAF-01-Eth1/1
+System Name: SPINE-01
+System Description: Cisco Nexus Operating System (NX-OS) Software 9.3(12)
+TAC support: http://www.cisco.com/tac
+Copyright (c) 2002-2023, Cisco Systems, Inc. All rights reserved.
+Time remaining: 101 seconds
+System Capabilities: B, R
+Enabled Capabilities: B, R
+Management Address: 192.0.2.30
+Management Address IPV6: not advertised
+Vlan ID: 1
+
+
+Total entries displayed: 1

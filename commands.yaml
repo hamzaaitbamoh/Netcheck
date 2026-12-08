@@ -1,0 +1,114 @@
+# Show commands collected per platform (Netmiko device_type without the
+# _serial/_telnet suffix), per role (switch / router / firewall, set with `role:`
+# in the inventory, default switch) and per profile:
+#
+#   quick  the default: what the change rules need, fast even at 9600 baud
+#   full   quick + the commands below (counters/timers are ignored in the diff)
+#
+# The same lists are used over SSH and console. Commands must be read-only.
+# Output is redacted (secrets removed) before it is saved.
+platforms:
+  cisco_ios:
+    switch:
+      quick:
+        - show version
+        - show ip interface brief
+        - show interfaces status
+        - show interfaces switchport
+        - show vlan brief
+        - show spanning-tree root
+        - show cdp neighbors detail
+        - show lldp neighbors detail
+        - show mac address-table
+        - show ip route
+        - show running-config
+      full:
+        - show interfaces
+        - show interfaces trunk
+        - show spanning-tree
+        - show etherchannel summary
+        - show interfaces counters errors
+        - show ip arp
+        - show power inline
+        - show standby brief
+        - show vtp status
+        - show inventory
+    router:
+      quick:
+        - show version
+        - show ip interface brief
+        - show interfaces description
+        - show ip route
+        - show cdp neighbors detail
+        - show ip protocols
+        - show ip ospf neighbor
+        - show ip bgp summary
+        - show running-config
+      full:
+        - show interfaces
+        - show ip ospf interface brief
+        - show ip ospf database
+        - show ip eigrp neighbors
+        - show ip bgp
+        - show ip route summary
+        - show standby brief
+        - show vrrp brief
+        - show access-lists
+        - show ip arp
+        - show inventory
+
+  cisco_nxos:
+    switch:
+      quick:
+        - show version
+        - show interface status
+        - show interface switchport
+        - show ip interface brief
+        - show vlan brief
+        - show spanning-tree root
+        - show cdp neighbors detail
+        - show lldp neighbors detail
+        - show mac address-table
+        - show ip route
+        - show running-config
+      full:
+        - show interface
+        - show port-channel summary
+        - show vpc
+        - show hsrp all
+        - show spanning-tree
+        - show ip arp
+        - show interface transceiver
+        - show inventory
+    router:
+      quick:
+        - show version
+        - show ip interface brief
+        - show interface description
+        - show ip route
+        - show cdp neighbors detail
+        - show ip ospf neighbors
+        - show ip bgp summary
+        - show running-config
+      full:
+        - show interface
+        - show ip ospf interface brief
+        - show ip bgp
+        - show hsrp all
+        - show vpc
+        - show ip arp
+        - show inventory
+
+  fortinet:
+    firewall:
+      quick:
+        - get system status
+        - get system interface physical
+        - get router info routing-table all
+        - show
+      full:
+        - get system ha status
+        - get router info bgp summary
+        - get router info ospf neighbor
+        - get vpn ipsec tunnel summary
+        - get system arp

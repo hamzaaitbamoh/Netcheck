@@ -1,0 +1,146 @@
+Name: Ethernet1/1
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: trunk
+  Access Mode VLAN: 1 (default)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 10,20,40
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none
+
+Name: Ethernet1/2
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: access
+  Access Mode VLAN: 10 (SERVERS)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 1-4094
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none
+
+Name: Ethernet1/3
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: access
+  Access Mode VLAN: 10 (SERVERS)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 1-4094
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none
+
+Name: Ethernet1/4
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: access
+  Access Mode VLAN: 20 (STORAGE)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 1-4094
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none
+
+Name: Ethernet1/5
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: access
+  Access Mode VLAN: 1 (default)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 1-4094
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none
+
+Name: Ethernet1/6
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: access
+  Access Mode VLAN: 1 (default)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 1-4094
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none
+
+Name: Ethernet1/10
+  Switchport: Enabled
+  Switchport Monitor: Not enabled 
+  Switchport Isolated : Disabled
+  Switchport Block Multicast: Disabled
+  Switchport Block Unknown Unicast: Disabled
+  Operational Mode: access
+  Access Mode VLAN: 40 (BACKUP)
+  Trunking Native Mode VLAN: 1 (default)
+  Trunking VLANs Allowed: 1-4094
+  FabricPath Topology List Allowed: 0
+  Administrative private-vlan primary host-association: none
+  Administrative private-vlan secondary host-association: none
+  Administrative private-vlan primary mapping: none
+  Administrative private-vlan secondary mapping: none
+  Administrative private-vlan trunk native VLAN: none
+  Administrative private-vlan trunk encapsulation: dot1q
+  Administrative private-vlan trunk normal VLANs: none
+  Administrative private-vlan trunk private VLANs: none
+  Operational private-vlan: none

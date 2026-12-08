@@ -1,0 +1,89 @@
+
+!Command: show running-config
+!Running configuration last done at: Mon Dec  8 10:41:02 2026
+!Time: Mon Dec  8 10:45:13 2026
+
+version 9.3(12) Bios:version  
+hostname LEAF-01
+vdc LEAF-01 id 1
+  limit-resource vlan minimum 16 maximum 4094
+  limit-resource vrf minimum 2 maximum 4096
+
+feature interface-vlan
+feature lacp
+feature lldp
+
+username admin password 5 $5$FAKEnx$FAKEnxhashFAKEnxhashFAKEnxhash  role network-admin
+ip domain-lookup
+snmp-server user admin network-admin auth md5 0xFAKEnxauth0123 priv 0xFAKEnxpriv4567 localizedkey
+rmon event 1 description FATAL(1) owner PMON@FATAL
+snmp-server community FAKE-nx-community group network-operator
+
+ip route 0.0.0.0/0 10.20.0.1
+vlan 1,10,20,40
+vlan 10
+  name SERVERS
+vlan 20
+  name STORAGE
+vlan 40
+  name BACKUP
+
+vrf context management
+
+interface Vlan10
+  no shutdown
+  ip address 10.20.10.1/24
+
+interface Vlan20
+  no shutdown
+  ip address 10.20.20.1/24
+
+interface Vlan40
+  description BACKUP-GW
+  no shutdown
+  ip address 10.20.40.1/24
+
+interface Ethernet1/1
+  description UPLINK-SPINE-01
+  switchport mode trunk
+  switchport trunk allowed vlan 10,20,40
+  no shutdown
+
+interface Ethernet1/2
+  description ESX-01-vmnic0
+  switchport access vlan 10
+  spanning-tree port type edge
+  no shutdown
+
+interface Ethernet1/3
+  description ESX-02-vmnic0
+  switchport access vlan 10
+  spanning-tree port type edge
+  no shutdown
+
+interface Ethernet1/4
+  description NAS-01
+  switchport access vlan 20
+  spanning-tree port type edge
+  no shutdown
+
+interface Ethernet1/5
+
+interface Ethernet1/6
+  shutdown
+
+interface Ethernet1/10
+  description BACKUP-SRV-01
+  switchport access vlan 40
+  spanning-tree port type edge
+  no shutdown
+
+interface mgmt0
+  vrf member management
+  ip address 192.0.2.20/24
+
+interface loopback0
+  ip address 10.255.10.1/32
+line console
+line vty
+boot nxos bootflash:/nxos.9.3.12.bin

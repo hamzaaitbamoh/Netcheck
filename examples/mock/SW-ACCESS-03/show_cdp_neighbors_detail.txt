@@ -1,0 +1,24 @@
+-------------------------
+Device ID: SW-CORE-01
+Entry address(es): 
+  IP address: 192.0.2.10
+Platform: cisco WS-C3560CX-8PC-S,  Capabilities: Router Switch IGMP 
+Interface: GigabitEthernet0/1,  Port ID (outgoing port): GigabitEthernet0/1
+Holdtime : 164 sec
+
+Version :
+Cisco IOS Software, C3560CX Software (C3560CX-UNIVERSALK9-M), Version 15.2(7)E8, RELEASE SOFTWARE (fc3)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2023 by Cisco Systems, Inc.
+Compiled Tue 31-Jan-23 03:12 by mcpre
+
+advertisement version: 2
+Protocol Hello:  OUI=0x00000C, Protocol ID=0x0112; payload len=27, value=00000000FFFFFFFF010221FF0000000000000A0F84910AB00FF0000
+VTP Management Domain: ''
+Native VLAN: 99
+Duplex: full
+Management address(es): 
+  IP address: 192.0.2.10
+
+
+Total cdp entries displayed : 1

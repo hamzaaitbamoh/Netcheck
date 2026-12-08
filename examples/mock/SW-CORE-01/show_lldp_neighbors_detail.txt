@@ -1,0 +1,23 @@
+------------------------------------------------
+Local Intf: Gi0/2
+Chassis id: 0009.0f09.0002
+Port id: port2
+Port Description: LAN-TRUNK-SW-CORE-01
+System Name: FW-01
+
+System Description: 
+FortiGate-60F v7.2.8,build1639,240313 (GA.M)
+
+Time remaining: 102 seconds
+System Capabilities: B,R
+Enabled Capabilities: R
+Management Addresses:
+    IP: 192.0.2.254
+Auto Negotiation - not supported
+Physical media capabilities - not advertised
+Media Attachment Unit type - not advertised
+Vlan ID: - not advertised
+
+
+Total entries displayed: 1
+

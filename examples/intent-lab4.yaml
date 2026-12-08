@@ -1,0 +1,10 @@
+change_id: LAB-0004
+expected:
+  - interface: Lo3
+    device: R1
+    status: up
+    note: new loopback for test
+  - interface: Gi0/1
+    device: R1
+    status: up
+    note: should stay down (no cable), so it must FAIL

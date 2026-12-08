@@ -1,0 +1,31 @@
+== [onboard]
+	==[dmz]
+		mode: static
+		ip: 0.0.0.0 0.0.0.0
+		ipv6: ::/0
+		status: down
+		speed: n/a
+	==[internal1]
+		mode: static
+		ip: 0.0.0.0 0.0.0.0
+		ipv6: ::/0
+		status: up
+		speed: 1000Mbps (Duplex: full)
+	==[internal2]
+		mode: static
+		ip: 0.0.0.0 0.0.0.0
+		ipv6: ::/0
+		status: down
+		speed: n/a
+	==[wan1]
+		mode: static
+		ip: 198.51.100.2 255.255.255.252
+		ipv6: ::/0
+		status: up
+		speed: 1000Mbps (Duplex: full)
+	==[wan2]
+		mode: static
+		ip: 0.0.0.0 0.0.0.0
+		ipv6: ::/0
+		status: down
+		speed: n/a

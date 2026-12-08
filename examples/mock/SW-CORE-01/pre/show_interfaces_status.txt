@@ -1,0 +1,14 @@
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/1     UPLINK-SW-ACCESS-0 connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/2     FW-01-port2        connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/3     PC-RECEPTION       connected    10         a-full a-1000 10/100/1000BaseTX
+Gi0/4     PRINTER-01         connected    10         a-full a-1000 10/100/1000BaseTX
+Gi0/5     SPARE              notconnect   20           auto   auto 10/100/1000BaseTX
+Gi0/6     CAMERA-01          connected    20         a-full a-1000 10/100/1000BaseTX
+Gi0/7     AP-LOBBY-01        connected    10         a-full a-1000 10/100/1000BaseTX
+Gi0/8                        disabled     1            auto   auto 10/100/1000BaseTX
+Gi0/9     MGMT-JUMPHOST      connected    99         a-full a-1000 10/100/1000BaseTX
+Gi0/10                       disabled     1            auto   auto 10/100/1000BaseTX
+Gi0/11                       notconnect   1            auto   auto Not Present
+Gi0/12                       notconnect   1            auto   auto Not Present

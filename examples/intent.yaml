@@ -1,0 +1,139 @@
+# What CHG-0042 is supposed to do. netcheck checks every item against the POST
+# snapshot (end state) and marks the changes it explains as EXPECTED.
+# Anything not declared here is reported as UNEXPECTED.
+change_id: CHG-0042
+title: Guest Wi-Fi VLAN 30, customer loopback on R1, backup VLAN 40, DMZ on FW-01
+description: >
+  Create VLAN 30 (WIFI-GUEST), carry it on the uplinks, convert Gi0/5 to a trunk
+  for the new lobby AP. On R1, add Loopback1 for the customer service and
+  advertise it in OSPF. Reserve Gi0/3 for customer B. On LEAF-01, create VLAN 40
+  (BACKUP) with its gateway and connect the backup server on Eth1/10. On FW-01,
+  enable the DMZ interface and allow LAN to DMZ web traffic (policy 12).
+
+expected:
+  # --- SW-CORE-01 -------------------------------------------------------------
+  - device: SW-CORE-01
+    vlan: 30
+    change: added
+    name: WIFI-GUEST
+
+  - device: SW-CORE-01
+    interface: Vlan30
+    change: added
+    status: up
+    ip_address: 10.10.30.1
+
+  - device: SW-CORE-01
+    route: 10.10.30.0/24
+    change: added
+
+  - device: SW-CORE-01
+    interface: Gi0/1
+    trunk_vlans_added: 30
+
+  - device: SW-CORE-01
+    interface: Gi0/2
+    trunk_vlans_added: 30
+
+  - device: SW-CORE-01
+    interface: Gi0/5
+    mode: trunk
+    trunk_vlans: 10,30
+    native_vlan: 10
+    status: up
+    description: AP-LOBBY-03
+    note: New AP-LOBBY-03 (FlexConnect, guest SSID on VLAN 30)
+
+  - device: SW-CORE-01
+    neighbor: AP-LOBBY-03
+    interface: Gi0/5
+    change: added
+
+  # End-state checks: things that must still be true after the work.
+  - device: SW-CORE-01
+    interface: Gi0/7
+    status: up
+    note: AP-LOBBY-01 must stay online
+
+  - device: SW-CORE-01
+    interface: Gi0/1
+    status: up
+    note: Uplink to SW-ACCESS-03
+
+  # --- R1 ---------------------------------------------------------------------
+  - device: R1
+    interface: Loopback1
+    change: added
+    status: up
+    ip_address: 10.255.1.1
+    description: CUSTOMER-SVC
+
+  - device: R1
+    route: 10.255.1.1/32
+    change: added
+
+  - device: R1
+    interface: Gi0/3
+    description: RESERVED-CUSTOMER-B
+    status: admin-down
+
+  - device: R1
+    ospf_neighbor: 10.255.0.2
+    state: FULL
+
+  - device: R1
+    ospf_neighbor: 10.255.0.3
+    state: FULL
+    note: R3 adjacency must survive the change
+
+  - device: R1
+    routing_process: ospf 1
+    router_id: 10.255.0.1
+
+  # --- LEAF-01 (NX-OS) ------------------------------------------------------------
+  - device: LEAF-01
+    vlan: 40
+    change: added
+    name: BACKUP
+
+  - device: LEAF-01
+    interface: Vlan40
+    change: added
+    status: up
+    ip_address: 10.20.40.1
+
+  - device: LEAF-01
+    interface: Ethernet1/10
+    status: up
+    mode: access
+    access_vlan: 40
+    description: BACKUP-SRV-01
+
+  - device: LEAF-01
+    interface: Eth1/1
+    trunk_vlans_added: 40
+
+  - device: LEAF-01
+    route: 10.20.40.0/24
+    change: added
+
+  # --- FW-01 (FortiGate) ------------------------------------------------------------
+  - device: FW-01
+    interface: dmz
+    status: up
+    ip_address: 10.40.0.1
+
+  - device: FW-01
+    route: 10.40.0.0/24
+    change: added
+
+  - device: FW-01
+    finding: config
+    object: firewall policy > 12
+    change: added
+    note: LAN-to-DMZ-web (HTTPS only)
+
+  - device: FW-01
+    finding: config
+    object: firewall address > DMZ-NET
+    change: added

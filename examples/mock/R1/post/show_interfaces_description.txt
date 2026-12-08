@@ -1,0 +1,7 @@
+Interface                      Status         Protocol Description
+Gi0/0                          up             up       MGMT-OOB
+Gi0/1                          up             up       P2P-R2-Gi0/1
+Gi0/2                          up             up       P2P-R3-Gi0/1
+Gi0/3                          admin down     down     RESERVED-CUSTOMER-B
+Lo0                            up             up       ROUTER-ID
+Lo1                            up             up       CUSTOMER-SVC

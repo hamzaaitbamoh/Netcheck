@@ -1,0 +1,160 @@
+Building configuration...
+
+Current configuration : 3347 bytes
+!
+! Last configuration change at 16:05:44 CET Tue Nov 4 2026 by netops
+! NVRAM config last updated at 16:05:44 CET Tue Nov 4 2026 by netops
+!
+version 15.2
+no service pad
+service timestamps debug datetime msec localtime
+service timestamps log datetime msec localtime
+service password-encryption
+!
+hostname SW-CORE-01
+!
+boot-start-marker
+boot-end-marker
+!
+logging buffered 16384 informational
+enable secret 9 $9$FAKEsalt1abc$FAKEhashFAKEhashFAKEhashFAKEhashFAKEhash1
+!
+username netops privilege 15 secret 9 $9$FAKEuser1xyz$FAKEuserhashFAKEuserhashFAKEuserhash1
+aaa new-model
+!
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+!
+aaa session-id common
+clock timezone CET 1 0
+!
+ip routing
+!
+vtp mode transparent
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,10,20,30,99 priority 24576
+!
+vlan 10
+ name USERS
+!
+vlan 20
+ name IOT
+!
+vlan 99
+ name MGMT
+!
+interface GigabitEthernet0/1
+ description UPLINK-SW-ACCESS-03
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description FW-01-port2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface GigabitEthernet0/3
+ description PC-RECEPTION
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/4
+ description PRINTER-01
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/5
+ description SPARE
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/6
+ description CAMERA-01
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/7
+ description AP-LOBBY-01
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/8
+ shutdown
+!
+interface GigabitEthernet0/9
+ description MGMT-JUMPHOST
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/10
+ shutdown
+!
+interface GigabitEthernet0/11
+!
+interface GigabitEthernet0/12
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ ip address 10.10.10.1 255.255.255.0
+!
+interface Vlan20
+ ip address 10.10.20.1 255.255.255.0
+!
+interface Vlan99
+ ip address 192.0.2.10 255.255.255.0
+!
+ip default-gateway 192.0.2.254
+ip route 0.0.0.0 0.0.0.0 192.0.2.254
+ip route 10.50.0.0 255.255.0.0 10.10.20.254
+!
+access-list 10 permit 192.0.2.0 0.0.0.255
+!
+ip ssh version 2
+ip ssh time-out 60
+!
+snmp-server community FAKE-ro-c0mmunity RO 10
+snmp-server location LAB-RACK-2
+snmp-server contact noc@example.net
+!
+tacacs server ISE-1
+ address ipv4 192.0.2.60
+ key 7 FAKE0822455D0A16
+!
+banner motd ^C
+ Authorized access only. Activity is logged.
+^C
+!
+line con 0
+ exec-timeout 15 0
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ exec-timeout 15 0
+ password 7 FAKE121A0C041104
+ transport input ssh
+line vty 5 15
+ transport input none
+!
+ntp clock-period 36028797018963968
+ntp server 192.0.2.123
+!
+end

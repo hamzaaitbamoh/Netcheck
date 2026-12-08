@@ -1,0 +1,39 @@
+# Example inventory. Addresses are RFC 5737 documentation addresses.
+# Each device has EITHER `host` (SSH) OR `serial_port` (console cable).
+# `role` (switch / router / firewall, default switch) selects the command set.
+# Credentials never go here: use NETCHECK_USERNAME / NETCHECK_PASSWORD /
+# NETCHECK_SECRET or answer the prompt.
+devices:
+  - name: R1
+    host: 192.0.2.1
+    device_type: cisco_ios
+    role: router
+
+  - name: SW-CORE-01
+    host: 192.0.2.10
+    device_type: cisco_ios
+    role: switch
+
+  - name: SW-ACCESS-03
+    serial_port: COM3          # /dev/ttyUSB0 on Linux, /dev/tty.usbserial-* on macOS
+    baudrate: 9600
+    device_type: cisco_ios
+
+  - name: LEAF-01
+    host: 192.0.2.20
+    device_type: cisco_nxos
+    role: switch
+
+  - name: FW-01
+    host: 192.0.2.254
+    device_type: fortinet
+    role: firewall
+
+  # Console server: the device console reached over the network.
+  # Cisco reverse telnet / Opengear telnet = 2000 + line, Opengear SSH = 3000 + port.
+  # SSH console servers need NETCHECK_CS_USERNAME / NETCHECK_CS_PASSWORD.
+  # - name: SW-DIST-02
+  #   console_server: 192.0.2.200
+  #   console_port: 2005
+  #   console_protocol: telnet
+  #   device_type: cisco_ios

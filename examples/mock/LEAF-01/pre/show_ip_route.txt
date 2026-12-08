@@ -1,0 +1,19 @@
+IP Route Table for VRF "default"
+'*' denotes best ucast next-hop
+'**' denotes best mcast next-hop
+'[x/y]' denotes [preference/metric]
+'%<string>' in via output denotes VRF <string>
+
+0.0.0.0/0, ubest/mbest: 1/0
+    *via 10.20.0.1, Eth1/1, [1/0], 12d03h, static
+10.20.10.0/24, ubest/mbest: 1/0, attached
+    *via 10.20.10.1, Vlan10, [0/0], 12d03h, direct
+10.20.10.1/32, ubest/mbest: 1/0, attached
+    *via 10.20.10.1, Vlan10, [0/0], 12d03h, local
+10.20.20.0/24, ubest/mbest: 1/0, attached
+    *via 10.20.20.1, Vlan20, [0/0], 12d03h, direct
+10.20.20.1/32, ubest/mbest: 1/0, attached
+    *via 10.20.20.1, Vlan20, [0/0], 12d03h, local
+10.255.10.1/32, ubest/mbest: 2/0, attached
+    *via 10.255.10.1, Lo0, [0/0], 12d03h, local
+    *via 10.255.10.1, Lo0, [0/0], 12d03h, direct

@@ -1,0 +1,45 @@
+-------------------------
+Device ID: SW-ACCESS-03
+Entry address(es): 
+  IP address: 192.0.2.13
+Platform: cisco WS-C2960C-8TC-L,  Capabilities: Switch IGMP 
+Interface: GigabitEthernet0/1,  Port ID (outgoing port): GigabitEthernet0/1
+Holdtime : 151 sec
+
+Version :
+Cisco IOS Software, C2960C Software (C2960c405-UNIVERSALK9-M), Version 15.2(7)E8, RELEASE SOFTWARE (fc3)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2023 by Cisco Systems, Inc.
+Compiled Tue 31-Jan-23 03:12 by mcpre
+
+advertisement version: 2
+Protocol Hello:  OUI=0x00000C, Protocol ID=0x0112; payload len=27, value=00000000FFFFFFFF010221FF0000000000000A0F84910CD00FF0000
+VTP Management Domain: ''
+Native VLAN: 99
+Duplex: full
+Management address(es): 
+  IP address: 192.0.2.13
+
+-------------------------
+Device ID: AP-LOBBY-01
+Entry address(es): 
+  IP address: 10.10.10.21
+Platform: cisco AIR-AP2802I-E-K9,  Capabilities: Router Trans-Bridge Source-Route-Bridge IGMP 
+Interface: GigabitEthernet0/7,  Port ID (outgoing port): GigabitEthernet0
+Holdtime : 128 sec
+
+Version :
+Cisco AP Software, ap3g3-k9w8 Version: 17.9.4.27
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 2014-2015 by Cisco Systems, Inc.
+
+advertisement version: 2
+Duplex: full
+Power drawn: 26.700 Watts
+Power request id: 0, Power management id: 0
+Power request levels are:26700 0 0 0 0 
+Management address(es): 
+  IP address: 10.10.10.21
+
+
+Total cdp entries displayed : 2

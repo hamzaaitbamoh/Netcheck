@@ -1,0 +1,86 @@
+#config-version=FGT60F-7.2.8-FW-build1639-240313:opmode=0:vdom=0:user=netops
+#conf_file_ver=77123412341234
+#buildno=1639
+#global_vdom=1
+config system global
+    set admin-sport 8443
+    set alias "FW-01"
+    set hostname "FW-01"
+    set timezone 28
+end
+config system interface
+    edit "dmz"
+        set vdom "root"
+        set status down
+        set role dmz
+    next
+    edit "wan1"
+        set vdom "root"
+        set ip 198.51.100.2 255.255.255.252
+        set allowaccess ping https ssh
+        set type physical
+        set role wan
+    next
+    edit "internal"
+        set vdom "root"
+        set ip 192.0.2.254 255.255.255.0
+        set allowaccess ping https ssh snmp
+        set type hard-switch
+        set role lan
+    next
+end
+config system admin
+    edit "admin"
+        set accprofile "super_admin"
+        set vdom "root"
+        set password ENC SH2FAKEfortiAdminHashFAKEfortiAdminHash=
+    next
+end
+config system snmp community
+    edit 1
+        set name "FAKE-forti-community"
+        config hosts
+            edit 1
+                set ip 192.0.2.50 255.255.255.255
+            next
+        end
+    next
+end
+config firewall address
+    edit "LAN-NET"
+        set subnet 192.0.2.0 255.255.255.0
+    next
+end
+config firewall policy
+    edit 10
+        set name "LAN-to-WAN"
+        set srcintf "internal"
+        set dstintf "wan1"
+        set action accept
+        set srcaddr "LAN-NET"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set nat enable
+    next
+end
+config vpn ipsec phase1-interface
+    edit "TO-HQ"
+        set interface "wan1"
+        set peertype any
+        set proposal aes256-sha256
+        set remote-gw 203.0.113.10
+        set psksecret ENC FAKEpskENCvalueFAKEpskENCvalue==
+    next
+end
+config router static
+    edit 1
+        set gateway 198.51.100.1
+        set device "wan1"
+    next
+    edit 2
+        set dst 10.0.0.0 255.0.0.0
+        set gateway 192.0.2.10
+        set device "internal"
+    next
+end

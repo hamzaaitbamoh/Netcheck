@@ -1,0 +1,132 @@
+Building configuration...
+
+Current configuration : 2602 bytes
+!
+! Last configuration change at 09:12:01 CET Mon Oct 6 2026 by netops
+! NVRAM config last updated at 09:12:01 CET Mon Oct 6 2026 by netops
+!
+version 15.2
+no service pad
+service timestamps debug datetime msec localtime
+service timestamps log datetime msec localtime
+service password-encryption
+!
+hostname SW-ACCESS-03
+!
+boot-start-marker
+boot-end-marker
+!
+logging buffered 16384 informational
+enable secret 9 $9$FAKEsalt3abc$FAKEhashFAKEhashFAKEhashFAKEhashFAKEhash3
+!
+username netops privilege 15 secret 9 $9$FAKEuser3xyz$FAKEuserhashFAKEuserhashFAKEuserhash3
+aaa new-model
+!
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+!
+aaa session-id common
+clock timezone CET 1 0
+!
+vtp mode transparent
+!
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name USERS
+!
+vlan 20
+ name IOT
+!
+vlan 99
+ name MGMT
+!
+interface FastEthernet0/1
+ description DESK-01
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/2
+ description DESK-02
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ description DESK-03
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description PHONE-LAB
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UPLINK-SW-CORE-01
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 192.0.2.13 255.255.255.0
+!
+ip default-gateway 192.0.2.254
+!
+access-list 10 permit 192.0.2.0 0.0.0.255
+!
+ip ssh version 2
+ip ssh time-out 60
+!
+snmp-server community FAKE-ro-c0mmunity RO 10
+snmp-server location LAB-RACK-2
+snmp-server contact noc@example.net
+!
+tacacs server ISE-1
+ address ipv4 192.0.2.60
+ key 7 FAKE0822455D0A16
+!
+banner motd ^C
+ Authorized access only. Activity is logged.
+^C
+!
+line con 0
+ exec-timeout 15 0
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ exec-timeout 15 0
+ password 7 FAKE121A0C041104
+ transport input ssh
+line vty 5 15
+ transport input none
+!
+ntp clock-period 36028797018963968
+ntp server 192.0.2.123
+!
+end
